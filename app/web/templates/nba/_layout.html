@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{# Shared frame for every NBA page: "updated" status and the refresh button in the top bar. #}
+{% block topbar_right %}
+<div class="sync-controls" data-sync-league="nba">
+  <a href="/nba/data" class="status-pill" id="status-pill">Checking…</a>
+  <button class="icon-btn" id="refresh-btn" type="button" aria-label="Get the latest stats" title="Get the latest stats">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4.5V11h-6.5"/></svg>
+  </button>
+</div>
+{% endblock %}
+{% block content %}
+<div class="banner hidden" id="sync-banner"></div>
+{% block page %}{% endblock %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ asset('js/shared/sync-status.js') }}"></script>
+{% block page_scripts %}{% endblock %}
+{% endblock %}

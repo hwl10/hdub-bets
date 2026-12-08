@@ -1,0 +1,16 @@
+{% extends "nba/_layout.html" %}
+{% block title %}NBA game · HDub Bets{% endblock %}
+{% block page %}
+{% with league="nba", default_prop="pts" %}
+{% include "_game_body.html" %}
+{% endwith %}
+{% endblock %}
+{% block page_scripts %}
+<script src="{{ asset('js/shared/chart.js') }}"></script>
+<script src="{{ asset('js/nba/game-box.js') }}"></script>
+<script src="{{ asset('js/nba/stat-filter.js') }}"></script>
+<script src="{{ asset('js/nba/defense-box.js') }}"></script>
+<script src="{{ asset('js/nba/similar-box.js') }}"></script>
+<script src="{{ asset('js/nba/lineups-box.js') }}"></script>
+<script src="{{ asset('js/shared/game-page.js') }}"></script>
+{% endblock %}

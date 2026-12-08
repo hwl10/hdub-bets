@@ -1,0 +1,17 @@
+{% extends "nba/_layout.html" %}
+{% block title %}Updates · HDub Bets{% endblock %}
+{% block page %}
+<div class="narrow">
+  <a href="/nba" class="back">‹ Games</a>
+  <h1 id="data-title">Updates</h1>
+  <p class="muted" id="data-sub">Stats update on their own when you open the app. To update now, use the refresh button at the top.</p>
+  <section class="panel"><ul class="data-list" id="data-list"></ul></section>
+  <details class="more">
+    <summary>Technical details</summary>
+    <div class="table-wrap"><table class="table" id="dataset-table">
+      <thead><tr><th>Data</th><th>Season</th><th class="num">Rows</th><th>Last updated</th><th>Note</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </details>
+</div>
+{% endblock %}

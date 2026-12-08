@@ -1,0 +1,10 @@
+{% extends "nba/_layout.html" %}
+{% block title %}NBA games · HDub Bets{% endblock %}
+{% block page %}
+<section class="section-head">
+  <h1>NBA games</h1>
+  <div class="day-tabs" id="day-tabs"></div>
+</section>
+<div id="games-list" class="games-grid"><div class="skel game-skel"></div><div class="skel game-skel"></div><div class="skel game-skel"></div></div>
+{% endblock %}
+{% block page_scripts %}<script src="{{ asset('js/nba/games.js') }}"></script>{% endblock %}

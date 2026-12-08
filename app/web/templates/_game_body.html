@@ -1,0 +1,71 @@
+{# Game page body, included by nba/game.html, which sets league and default_prop.
+   Wide screens: players | selected player | filters. Medium: filters slide in from the side.
+   Phones: the player list first, then one player at a time (data-view). #}
+<div id="game-page" class="gp" data-game-id="{{ game_id }}" data-league="{{ league }}"
+     data-default-prop="{{ default_prop }}" data-view="list">
+  <header class="gp-top">
+    <a href="/{{ league }}" class="back">‹ Games</a>
+    <button class="back to-list" id="to-list" type="button">‹ All players</button>
+    <h1 class="matchup" id="game-header">Loading game…</h1>
+  </header>
+  <nav class="prop-bar" id="prop-chips" aria-label="Stat to look at"></nav>
+
+  <div class="gp-grid">
+    <!-- Players in this game -->
+    <aside class="panel gp-left" aria-label="Players">
+      <div class="pl-tools">
+        <input id="player-search" type="search" placeholder="Find a player" aria-label="Find a player" autocomplete="off">
+        <select id="sort-select" aria-label="Sort players">
+          <option value="usage">Most minutes</option>
+          <option value="l10">Best last 10</option>
+          <option value="line">Highest line</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+      <div id="player-list" class="player-list"></div>
+    </aside>
+
+    <!-- Selected player -->
+    <div class="gp-center">
+      <section class="panel gp-main">
+        <div id="player-head" class="player-head"></div>
+        <div class="gp-tools">
+          <div id="window-slot"></div>
+          <button class="btn open-filters" id="open-filters" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+        </div>
+        <div id="active-filters" class="active-filters"></div>
+        <div id="chart" class="big-chart"></div>
+        <div id="chart-legend" class="chart-legend"></div>
+        <div id="player-avgs" class="ph-stats"></div>
+      </section>
+      <section class="panel card lu-card hidden" id="lineups-card"></section>
+      <section class="panel card mu-card hidden" id="matchups-card"></section>
+      <section class="panel card defense-card" id="defense-card"></section>
+      <section class="panel card similar-card hidden" id="similar-card"></section>
+      <footer class="gp-foot" id="lines-source"></footer>
+    </div>
+
+    <!-- Filters -->
+    <div class="backdrop" id="filters-backdrop"></div>
+    <aside class="panel gp-right" id="filters" aria-label="Filters" tabindex="-1">
+      <div class="fl-head"><h2>Filters</h2>
+        <button class="link-btn" id="reset-filters" type="button">Reset</button>
+        <button class="icon-btn close-filters" id="close-filters" type="button" aria-label="Close filters">✕</button></div>
+      <div id="window-home"><div id="hit-strip" class="hit-strip"></div></div>
+      <div class="seg wide" id="venue-seg" role="group" aria-label="Home or away">
+        <button data-v="all" class="active">All games</button><button data-v="home">Home</button><button data-v="away">Away</button>
+      </div>
+      <select id="opp-select" aria-label="Opponent"><option value="">Any opponent</option></select>
+      <div id="stat-filter"></div>
+
+      <h3>Teammates</h3>
+      <p class="hint">See how the player does when someone sits out.</p>
+      <div id="split-box"></div>
+      <div id="teammates" class="teammates"></div>
+
+      <h3>Injuries</h3>
+      <div id="injury-report"></div>
+      <div class="fl-foot"><button class="btn primary" id="apply-filters" type="button">Show games</button></div>
+    </aside>
+  </div>
+</div>
